@@ -130,13 +130,10 @@
 			}
 			.light-text {color:#f0f0f0;text-shadow: 0 1px 0 #666;}
 			.smaller-text {font-size:40px;}
-			.youtube-video {
+			.youtube-video, video {
 				left:0;
 				position:absolute;
 				top:0;
-			}
-			video {
-				position:absolute;
 			}
 		</style>
 		
@@ -155,7 +152,7 @@
 		<img id="cycle-loader" src="lib/images/ajax-loader.gif" />
 		<div id="maximage">
 			<div class="first-item">
-				<img src="lib/images/demo/wall_portrait.jpg" alt="" />
+				<img src="lib/images/demo/wall_portrait.jpg" alt="" class="max" />
 				<img id="gradient" src="lib/images/demo/gradient.png" alt="" />
 				<div class="in-slide-content" style="display:none;">
 					<p>Remember, you are not limited to image elements.  You can display other HTML too.</p>
@@ -193,22 +190,14 @@
 		
 		<script type="text/javascript" charset="utf-8">
 			$(function(){
-				$('#maximage').addClass('css-transitions').maximage({
+				$('#maximage').maximage({
 					cycleOptions: {
-						cssBackgroundSize: true,
 						fx: 'scrollHorz',
-						speed: 1500, // Set the speed in CSS for CSS transitions too (lines 33 - 36 in jQuery.maximage.css)
+						speed: 1500, // Set the speed for CSS transitions in jQuery.maximage.css (lines 30 - 33)
 						timeout: 0,
 						prev: '#arrow_left',
 						next: '#arrow_right',
-						pause: 1,
-						after: function(currSlideElement){
-							// if(console.log) console.log('Slide in viewport');console.log(currSlideElement);
-							// $(currSlideElement).find('.in-slide-content').hide();
-						},
-						onPrevNextEvent: function(){
-							// if(console.log) console.log('Transition triggered');
-						}
+						pause: 1
 					},
 					onFirstImageLoaded: function(){
 						jQuery('#cycle-loader').hide();
@@ -216,22 +205,11 @@
 					}
 				});
 				
-				// To show it is dynamic html text
-				$('.in-slide-content').delay(1200).fadeIn();
+				// Helper function to Fill and Center the HTML5 Video
+				jQuery('#html5video').maximage('maxcover');
 				
-				// Center Video (HTML5)
-				var vid = jQuery('#html5video'),
-					$window = jQuery(window),
-					ratio = vid.width() / vid.height();
-
-				$window.bind('resize.maximage', function(){
-					if($window.width() / $window.height() > ratio){
-						vid.css({'width':$window.width(),'height': $window.width() / ratio,'left':0,'top':(($window.width() / ratio) - $window.height()) / 2 * -1});
-					}else{
-						vid.css({'height':$window.height(),'width': $window.height() * ratio,'top':0,'left':(($window.height() * ratio) - $window.width()) / 2 * -1});
-					}
-				});
-				$window.trigger('resize.maximage');
+				// To show it is dynamic html text
+				jQuery('.in-slide-content').delay(1200).fadeIn();
 			});
 		</script>
 		
