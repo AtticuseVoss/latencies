@@ -151,7 +151,7 @@
 		
 		<img id="cycle-loader" src="../lib/images/ajax-loader.gif" />
 		<div id="maximage">
-			<div class="first-item">
+			<div class="first-item" data-item="item thing">
 				<img src="../lib/images/demo/wall_portrait.jpg" alt="" class="max" />
 				<img id="gradient" src="../lib/images/demo/gradient.png" alt="" />
 				<div class="in-slide-content" style="display:none;">
@@ -202,7 +202,10 @@
 						timeout: 0,
 						prev: '#arrow_left',
 						next: '#arrow_right',
-						pause: 1
+						pause: 1,
+						after: function(last,current){
+							console.log($(current).find('.light-text').html());
+						}
 					},
 					onFirstImageLoaded: function(){
 						jQuery('#cycle-loader').hide();
