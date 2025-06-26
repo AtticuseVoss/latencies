@@ -24,103 +24,19 @@
 		
 		<style type="text/css" media="screen">			
 			#maximage {
+				display:none;
 				position:fixed !important;
-			}
-			
-			/*I want to style my pager*/
-			#cycle-nav {
-				position:absolute;
-				right:10px;
-				top:10px;
-			}
-			#cycle-nav ul {
-				list-style-type:none;
-			}
-			#cycle-nav ul li {
-				border:1px solid #ffffcc;
-				float:left;
-				margin:4px;
-			}
-			#cycle-nav ul li a {
-				background:#ffffcc;
-				float:left;
-				height:10px;
-				margin:2px;
-				width:10px;
-			}
-			#cycle-nav ul li.activeSlide {
-				border:1px solid #ff6600;
-			}
-			
-			/*Set my gradient above all images*/
-			#gradient {
-				left:0;
-				height:100%;
-				position:absolute;
-				top:0;
-				width:100%;
-				z-index:999;
 			}
 			
 			/*Set my logo in bottom left*/
 			#logo {
 				bottom:30px;
 				height:auto;
-/*				left:30px;*/
 				left:0;
 				position:absolute;
-/*				width:34%;*/
 				width:100%;
 				text-align:center;
 				z-index:1000;
-			}
-			#logo img {
-/*				width:100%;*/
-			}
-			
-			#arrow_left, #arrow_right {
-				bottom:30px;
-				height:67px;
-				position:absolute;
-				right:30px;
-				width:36px;
-				z-index:1000;
-			}
-			#arrow_left {
-				right:86px;
-			}
-			
-			#arrow_left:hover, #arrow_right:hover {
-				bottom:29px;
-			}
-			#arrow_left:active, #arrow_right:active {
-				bottom:28px;
-			}
-			
-			a {color:#666;text-decoration:none;}
-			a:hover {text-decoration:underline;}
-			
-			.in-slide-content { 
-				color:#333;
-				float:right;
-				font-family:'Helvetica Neue', helvetica;
-				font-size:60px;
-				font-weight:bold;
-				right:0;
-				margin:40px;
-				padding:20px;
-				position:absolute;
-				top:0;
-				width:700px;
-				z-index:9999; /* Show above .gradient */
-				text-shadow: 0 1px 0 #fff;
-			}
-			.light-text {color:#f0f0f0;text-shadow: 0 1px 0 #666;}
-			.smaller-text {font-size:40px;}
-			.youtube-video, video {
-				left:0;
-				position:absolute;
-				top:0;
 			}
 		</style>
 		
@@ -135,11 +51,9 @@
 		<a href="http://www.aaronvanderzwan.com/blog/maximage-2-0/" id="logo"><img src="../lib/images/demo/logo.png" alt="MaxImage: Uses jQuery Cycle Plugin to create background slideshows" /></a>
 		
 		<div id="maximage">
-			<div><img src="../lib/images/demo/oldmanb.jpg" alt="" width="1422" height="1800" /></div>
-				<div>
-			<img src="../lib/images/demo/oldmantatoo.jpg" alt="" width="800" height="1200" /></div>
-						<div>
-			<img src="../lib/images/demo/oldladyb.jpg" alt="" width="1166" height="1400" /></div>
+			<img src="../lib/images/demo/oldmanb.jpg" alt="" width="1422" height="1800" />
+			<img src="../lib/images/demo/oldmantatoo.jpg" alt="" width="800" height="1200" />
+			<img src="../lib/images/demo/oldladyb.jpg" alt="" width="1166" height="1400" />
 		</div>
 		
 		<script src='http://ajax.googleapis.com/ajax/libs/jquery/1/jquery.js'></script>
@@ -148,7 +62,7 @@
 		<script type="text/javascript" charset="utf-8">
 			$(function(){
 				// Trigger maximage
-				jQuery('#maximage').maximage({
+				$('#maximage').maximage({
 					cssBackgroundSize: false, // We don't want to use background-size:cover for our custom size
 					backgroundSize: function( $item ){
 						// Contain Portrait
@@ -173,6 +87,9 @@
 									.width($.Window.data('w'));
 							}
 						}
+					},
+					onImagesLoaded: function(){
+						$('#maximage').fadeIn();
 					}
 				});
 			});
